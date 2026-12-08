@@ -1,0 +1,26 @@
+# runtime state & memory (never commit)
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.pyc
+*.sqlite
+*.tmp
+.env
+.env.*
+__pycache__/
+_bak/
+archive-private-*.jsonl
+build/
+core-facts.jsonl
+dist/
+memory-archive.md
+memory-digest.md
+memory-facts.jsonl
+memory-facts.md
+memory-impressions.md
+memory-usual.md
+node_modules/
+persona-base.txt
+state/
+事实卡-本人确认.log

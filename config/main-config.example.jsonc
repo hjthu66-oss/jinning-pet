@@ -1,0 +1,21 @@
+{
+  // 复制到 %USERPROFILE%\.dsh\pet\main-config.jsonc 后填写
+  "model": {
+    "provider": "openai-compatible",
+    "baseUrl": "https://api.example.com/v1",
+    "apiKey": "YOUR_API_KEY",
+    "model": "your-model-id",
+    "maxTokens": 800
+  },
+  "qq": {
+    "ownerId": "1000000001",
+    "privatePort": 3507,
+    "groupPort": 3512,
+    "sendPort": 3795
+  },
+  "memory": {
+    "factsWindow": 6000,
+    "retrievalTopK": 4,
+    "vectorService": "http://127.0.0.1:8088"
+  }
+}
