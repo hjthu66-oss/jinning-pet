@@ -1,0 +1,10 @@
+#!/bin/sh
+# 提交前密钥扫描：命中就拒绝（配合 .git/hooks/pre-commit 安装即可）
+PAT='sk-[A-Za-z0-9]{16,}|fbo_[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|Bearer [A-Za-z0-9._-]{20,}|token["'"'"']?\s*[:=]\s*["'"'"'][A-Za-z0-9]{8,}'
+if git diff --cached --name-only | grep -qvE '^(docs/|hooks/)'; then
+  if git diff --cached -U0 | grep -nE "$PAT"; then
+    echo "✖ 检出疑似密钥，提交已拒绝。请改成配置/环境变量。" >&2
+    exit 1
+  fi
+fi
+exit 0
